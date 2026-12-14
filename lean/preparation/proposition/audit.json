@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "最短块 k=3 含 n+1、n+2、n+3。现代索引的最小首末偏移 ℓ=2 对应同一个三项块。",
+      "clause": "fixed-block",
+      "conclusion": "块乘积与原刊的逐项乘积完全相同，中文与英文也都写清固定 k 和从 1 到 k 的乘积。",
+      "definitions": "Finset.range k 取 0 到 k−1，映射 i ↦ n+i+1 后恰为 n+1 到 n+k 的 k 个连续整数。",
+      "dependencies": "块定义只使用 Mathlib 的 Finset.range 与自然数乘积，对应原刊第 32 页独立陈列公式的分子自变量。",
+      "hypotheses": "行文 k>2 在整型项数上就是 3≤k。块的起点为 n+1，且对正整数 n 自然满足取积的定义域。",
+      "nonvacuity": "k=3 满足限制，并且 n 可在正整数中任意增大。n=1 给出三个因子 2、3、4。",
+      "quantifiers": "原刊对任一固定项数提问，Lean 先对每个自然数 k 取全称量词，再对 n 取极限。",
+      "scope_and_credit": "所审片段定位于 Er76d 印刷第 32 页式（17）后独立问与冻结稿第 5–6 行、Target.lean 第 7–9 行。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数为 2 的素数幂完整保留，指数为 1 的因子去除。没有符合条件的素数时取空积 1。",
+      "clause": "powerful-part",
+      "conclusion": "得到整个块乘积的强幂部分。例如 24 的素因子分解为 2³·3，保留 2³ 得 8。",
+      "definitions": "在 m.factorization.support 上筛选指数至少 2，乘回 p 的完整赋值次幂，正对应 Q₂(m)=m/S₁(m)。",
+      "dependencies": "使用 Mathlib 的 Nat.factorization、Finsupp.support 和 Finset 乘积。固定上游 Erdos367.B 2 同样筛选完整赋值。",
+      "hypotheses": "连续块的乘积 m 为正，所以 factorization 的非零输入分解有意义。指数阈值固定为 2。",
+      "nonvacuity": "n=1、k=3 时块的乘积为 24。它的指数 3 与指数 1 分别触发保留与移除。",
+      "quantifiers": "对每个正整数 m 及其每个素数因子 p，检验其在整个 m 中的赋值 v_p(m) 是否至少为 2。",
+      "scope_and_credit": "埃尔德什在 Er76d 第 31 页给出一般 Q 的定义。冻结稿第 14–16 行和 Target.lean 第 4–6 行落实 r=1 的商。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 的 Lean 序列值由实数除法定义，删除这一点不会改变 atTop。k=3 的分母是 n³。",
+      "clause": "real-normalization",
+      "conclusion": "冻结式分母取外部参数 n 的 k 次幂，同 Er76d 的独立趋零式。整个块乘积除以该分母也趋于 1。",
+      "definitions": "Lean 先把自然数分子转成 ℝ，分母使用 (n : ℝ)^k，商的类型为 ℝ，保留了原刊的幂与除法。",
+      "dependencies": "固定上游 E935 第三问用首项 m=n+1 的 (ℓ+1) 次幂。以 k=ℓ+1 并乘上趋于 1 的修正因子得到本式。",
+      "hypotheses": "当 n≥1 时实数分母 n^k 严格为正。由于 k 固定，(n+1)^k 除以 n^k 的比值趋于 1。",
+      "nonvacuity": "每个正整数 n 上都可计算真实的实数商。n=1、k=3 时商为 8，是核对强幂部分与分母的直接例子。",
+      "quantifiers": "k 先固定，序列值按自然数 n 逐点计算，随后对全部充分大的 n 取实数极限。",
+      "scope_and_credit": "Er76d 印刷第 32 页式（17）后的未编号极限、冻结稿第 6 行和 Target.lean 第 11–12 行确定归一化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三项情形包含在内。两项的 Mahler 连续强幂数给出无穷个反例，该情形在量词门槛外。",
+      "clause": "vanishing-limit",
+      "conclusion": "原刊的是否提问由正向 Lean 命题或该命题的逻辑否定直接回答，中文第 34–35 行也保持趋于零。",
+      "definitions": "Filter.Tendsto 把自然数的 atTop 映到实数零的邻域滤子，等价于对任意正误差最终小于该误差。",
+      "dependencies": "极限依赖 Mathlib 的 Filter.Tendsto、Filter.atTop、nhds 和实数运算。固定上游第三问是带 sorry 的命题声明。",
+      "hypotheses": "无条件目标只要求固定 k≥3，并用整个块乘积的强幂部分及 n^k 定义实数序列。",
+      "nonvacuity": "n 的自然数 atTop 有任意长的尾部。对每个合格 k，序列在所有正整数位置都定义。",
+      "quantifiers": "对所有自然数 k≥3 分别断言 n 在 atTop 上的极限，保留了每个固定长度的完整全称范围。",
+      "scope_and_credit": "趋零问归保罗·埃尔德什。Feng 等 arXiv v3 注 4.2 末句归功仅为 abc 蕴含，保存为背景引文。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6992a343078375ec64616aac911c2de2f3d177a6330433dd830c51447536e7ba",
+  "repository": "lean4human/L4H-20261214-223010-27A2-ConsecutiveProductPowerfulPartVanishes",
+  "reviewer_operation": "site-review-TKf90CV86ySI8Xtq_LJaBqZcUQn1sZEjjoye8aA5xA4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "已直接读 Er76d 印刷第 31 页的 S_r、Q_{r+1} 定义及第 32 页式（17）后 “In the opposite direction I can not even prove that for k > 2” 所引未编号式。把式中的 ℓ 与行文的 k 统一为项数 k，得到对每个固定 k≥3 的实数趋零命题。固定稿和 Lean 保留了区间、指数筛选、n^k 及极限，证明 P 或 ¬P 都可直接回答。现代 E935 第三问通过项数转换与移位等价。Feng 等人的注 4.2 将肯定答案置于 abc 猜想之下。",
+  "source_digest": "e27035dc3ae6395c354861557b7b2568f8298a7c19617457977fc58e1c21b9fd",
+  "target_id": "proposition"
+}
