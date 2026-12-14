@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-223010-27A2-ConsecutiveProductPowerfulPartVanishes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c6303be620a97d328b042eff87f6e8c7c17d9e80023a5db3690b98ec7846d47b",
+      "source": {
+        "revision": "1c806815001122b06e8d9673f25601b9c0db5506",
+        "path": "README.md",
+        "sha256": "7870ddd538e5c88e4723b48c19260c2849db81f7d56434b5631404a789ade4b4",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 32, the displayed limit immediately after equation (17), introduced by “In the opposite direction I can not even prove that”.",
+        "prior_credit": "Paul Erdős posed the limit question. Tony Feng and coauthors state in Remark 4.2 of their 2026 paper that the abc conjecture implies a positive answer. The target asks for the unconditional limit."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every fixed integer $k\\ge 3$, does the powerful part of a product of $k$ consecutive integers satisfy\n$$\\lim_{n\\to\\infty}\\frac{Q_2\\!\\left(\\prod_{i=1}^{k}(n+i)\\right)}{n^{k}}=0\\,?$$",
+          "title": "Erdős’s vanishing limit for the powerful part of a consecutive product",
+          "value": "The limit tests whether the powerful part occupies a vanishing fraction of the product for each fixed length of at least three."
+        },
+        "zh": {
+          "statement": "对每个固定整数 $k\\ge 3$，连续 $k$ 个整数的乘积的强幂部分是否满足\n$$\\lim_{n\\to\\infty}\\frac{Q_2\\!\\left(\\prod_{i=1}^{k}(n+i)\\right)}{n^{k}}=0\\,?$$",
+          "title": "埃尔德什关于连续整数乘积的强幂部分归一化后趋零的问题",
+          "value": "该极限刻画固定三项或更多项时，连续整数乘积的强幂部分所占比例是否趋零。"
+        }
+      }
+    }
+  }
 }
