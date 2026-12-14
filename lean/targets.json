@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c6303be620a97d328b042eff87f6e8c7c17d9e80023a5db3690b98ec7846d47b",
-      "source": {
-        "revision": "a863727807e81479356d01d9561e509bd4d36c7b",
-        "path": "README.md",
-        "sha256": "e27035dc3ae6395c354861557b7b2568f8298a7c19617457977fc58e1c21b9fd",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 32, the displayed limit immediately after equation (17), introduced by “In the opposite direction I can not even prove that”.",
-        "prior_credit": "Paul Erdős posed the limit question. Tony Feng and coauthors state in Remark 4.2 of their 2026 paper that the abc conjecture implies a positive answer. The target asks for the unconditional limit."
-      },
       "reading": {
         "en": {
           "statement": "For every fixed integer $k\\ge 3$, does the powerful part of a product of $k$ consecutive integers satisfy\n$$\\lim_{n\\to\\infty}\\frac{Q_2\\!\\left(\\prod_{i=1}^{k}(n+i)\\right)}{n^{k}}=0\\,?$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于连续整数乘积的强幂部分归一化后趋零的问题",
           "value": "该极限刻画固定三项或更多项时，连续整数乘积的强幂部分所占比例是否趋零。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k=3 已包含。n=0 在自然数序列中的单点不影响 atTop。m=1 或没有素数的平方整除 m 时，过滤后的乘积为空积 1。",
+        "correspondence": {
+          "conclusion": "实数商 Q₂(∏ᵢ₌₁ᵏ(n+i))/nᵏ 随 n→∞ 趋于实数零。证明或否证这个闭命题即可回答原刊的是否问题。",
+          "correspondence": "固定稿第 5–6、14–16、34–35、39–41 行与 Target.lean 第 4–13 行逐项对应。现代索引第三问的 ℓ 是首末偏移，令 k=ℓ+1 并令其首项为 n+1，两个分母之比趋于 1。",
+          "definitions": "Er76d 印刷第 31 页令 Q_{r+1}(m)=m/S_r(m)，其中 S_r 收集指数至多 r 的素数幂。取 r=1 得到对整个乘积先分解、再保留指数至少 2 的素数幂。",
+          "hypotheses": "对每个固定整数 k≥3，正整数 n 通过任意大的取值，分子所用区间为 n+1 至 n+k。排印将项数在行文中写作 k，在公式中写作 ℓ。",
+          "reviewer": "site-review-TKf90CV86ySI8Xtq_LJaBqZcUQn1sZEjjoye8aA5xA4",
+          "scope": "覆盖 Er76d 的独立趋零问题及 E935 第三问。已核第 3 版注 4.2 的 abc 条件归功、E367 四个固定登记、双语 KaTeX 输出及同版管理详情。",
+          "source_statement": "Er76d 印刷第 32 页（PDF 第 8 页）紧接式（17），以 “In the opposite direction I can not even prove that for k > 2” 引出未编号极限式。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib。固定 Formal Conjectures 声明用于静态比对，abc 条件结果用于文献归功。本次核读未执行 Lean elaboration 或题仓 CI。",
+        "domains": "n、k 和待分解的 m 用自然数表示，块中各项始终为正。分子与 n 分别转为实数，分母取自然数次幂，极限取实数邻域。",
+        "evidence": {
+          "audit_sha256": "ef458ad9391b642ba118a715ee66be3159da98d06e5ae60c6ddc1c2017b4024e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6992a343078375ec64616aac911c2de2f3d177a6330433dd830c51447536e7ba"
+        },
+        "nonvacuity": "k=3 合法。n=1 时乘积为 24，强幂部分为 8。对每个合法 k，所有正整数 n 都提供正的分母和正整数块。",
+        "preparer": "site-publication-a863727807e81479356d01d9561e509bd4d36c7b",
+        "reviewer": "site-review-TKf90CV86ySI8Xtq_LJaBqZcUQn1sZEjjoye8aA5xA4",
+        "source_sha256": "e27035dc3ae6395c354861557b7b2568f8298a7c19617457977fc58e1c21b9fd",
+        "target_digest": "c6303be620a97d328b042eff87f6e8c7c17d9e80023a5db3690b98ec7846d47b"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 32, the displayed limit immediately after equation (17), introduced by “In the opposite direction I can not even prove that”.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the limit question. Tony Feng and coauthors state in Remark 4.2 of their 2026 paper that the abc conjecture implies a positive answer. The target asks for the unconditional limit.",
+        "revision": "a863727807e81479356d01d9561e509bd4d36c7b",
+        "sha256": "e27035dc3ae6395c354861557b7b2568f8298a7c19617457977fc58e1c21b9fd"
+      },
+      "state": "ready",
+      "target_digest": "c6303be620a97d328b042eff87f6e8c7c17d9e80023a5db3690b98ec7846d47b"
     }
   }
 }

@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every fixed integer $k\\ge 3$, does the powerful part of a product of $k$ consecutive integers satisfy\n$$\\lim_{n\\to\\infty}\\frac{Q_2\\!\\left(\\prod_{i=1}^{k}(n+i)\\right)}{n^{k}}=0\\,?$$",
+      "id": "fixed-block",
+      "lean_fragment": "  let blockProduct (n k : ℕ) : ℕ :=\n    (Finset.range k).prod (fun i => n + i + 1)\n  ∀ k : ℕ, 3 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n$ and $m$ be positive integers. For a prime $p$, let $v_p(m)$ be its exponent in $m$. The powerful part of $m$ is\n$$Q_2(m)=\\prod_{p:\\,v_p(m)\\ge 2}p^{v_p(m)}.$$\nAn empty product is $1$. In the limit, $n$ runs through the positive integers and $k$ stays fixed.",
+      "id": "powerful-part",
+      "lean_fragment": "  let powerfulPart (m : ℕ) : ℕ :=\n    (m.factorization.support.filter (fun p => 2 ≤ m.factorization p)).prod\n      (fun p => p ^ m.factorization p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{n\\to\\infty}\\frac{Q_2\\!\\left(\\prod_{i=1}^{k}(n+i)\\right)}{n^{k}}=0\\,?$$",
+      "id": "real-normalization",
+      "lean_fragment": "      (fun n : ℕ =>\n        (powerfulPart (blockProduct n k) : ℝ) / (n : ℝ) ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个固定整数 $k\\ge 3$，连续 $k$ 个整数的乘积的强幂部分是否满足\n$$\\lim_{n\\to\\infty}\\frac{Q_2\\!\\left(\\prod_{i=1}^{k}(n+i)\\right)}{n^{k}}=0\\,?$$",
+      "id": "vanishing-limit",
+      "lean_fragment": "  ∀ k : ℕ, 3 ≤ k →\n    Filter.Tendsto\n      (fun n : ℕ =>\n        (powerfulPart (blockProduct n k) : ℝ) / (n : ℝ) ^ k)\n      Filter.atTop (nhds (0 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a863727807e81479356d01d9561e509bd4d36c7b",
+  "reading": {
+    "en": {
+      "contribution": "The bilingual statement and Lean target specify the same fixed-length, unconditional limit, including the precise prime exponents used to form the powerful part.",
+      "credit": "Paul Erdős posed the question in the 1976 proceedings, printed page 32. In Remark 4.2 of their 2026 paper, Tony Feng and coauthors state that the abc conjecture gives a positive answer.",
+      "motivation": "A long run of consecutive integers can carry large repeated prime powers. Erdős asks whether, at any fixed length of at least three, those prime powers account for a vanishing fraction of the product.",
+      "statement": "For every fixed integer $k\\ge 3$, does the powerful part of a product of $k$ consecutive integers satisfy\n$$\\lim_{n\\to\\infty}\\frac{Q_2\\!\\left(\\prod_{i=1}^{k}(n+i)\\right)}{n^{k}}=0\\,?$$",
+      "title": "Erdős’s vanishing limit for the powerful part of a consecutive product"
+    },
+    "zh": {
+      "contribution": "双语题面与 Lean 目标刻画同一个无条件极限，明确固定的项数和组成强幂部分的完整素数指数。",
+      "credit": "保罗·埃尔德什在 1976 年论文集的印刷第 32 页提出此问。Tony Feng 等人在 2026 年论文的注 4.2 中指出，abc 猜想蕴含肯定答案。",
+      "motivation": "连续整数的乘积可能含有很大的重复素数幂。埃尔德什问，项数固定且至少为三时，这些素数幂组成的部分占整个乘积的比例是否趋零。",
+      "statement": "对每个固定整数 $k\\ge 3$，连续 $k$ 个整数的乘积的强幂部分是否满足\n$$\\lim_{n\\to\\infty}\\frac{Q_2\\!\\left(\\prod_{i=1}^{k}(n+i)\\right)}{n^{k}}=0\\,?$$",
+      "title": "埃尔德什关于连续整数乘积的强幂部分归一化后趋零的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-223010-27A2-ConsecutiveProductPowerfulPartVanishes",
+  "review_scope": {
+    "boundary_cases": "k=3 已包含。n=0 在自然数序列中的单点不影响 atTop。m=1 或没有素数的平方整除 m 时，过滤后的乘积为空积 1。",
+    "correspondence": {
+      "conclusion": "实数商 Q₂(∏ᵢ₌₁ᵏ(n+i))/nᵏ 随 n→∞ 趋于实数零。证明或否证这个闭命题即可回答原刊的是否问题。",
+      "correspondence": "固定稿第 5–6、14–16、34–35、39–41 行与 Target.lean 第 4–13 行逐项对应。现代索引第三问的 ℓ 是首末偏移，令 k=ℓ+1 并令其首项为 n+1，两个分母之比趋于 1。",
+      "definitions": "Er76d 印刷第 31 页令 Q_{r+1}(m)=m/S_r(m)，其中 S_r 收集指数至多 r 的素数幂。取 r=1 得到对整个乘积先分解、再保留指数至少 2 的素数幂。",
+      "hypotheses": "对每个固定整数 k≥3，正整数 n 通过任意大的取值，分子所用区间为 n+1 至 n+k。排印将项数在行文中写作 k，在公式中写作 ℓ。",
+      "reviewer": "site-review-TKf90CV86ySI8Xtq_LJaBqZcUQn1sZEjjoye8aA5xA4",
+      "scope": "覆盖 Er76d 的独立趋零问题及 E935 第三问。已核第 3 版注 4.2 的 abc 条件归功、E367 四个固定登记、双语 KaTeX 输出及同版管理详情。",
+      "source_statement": "Er76d 印刷第 32 页（PDF 第 8 页）紧接式（17），以 “In the opposite direction I can not even prove that for k > 2” 引出未编号极限式。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。固定 Formal Conjectures 声明用于静态比对，abc 条件结果用于文献归功。本次核读未执行 Lean elaboration 或题仓 CI。",
+    "domains": "n、k 和待分解的 m 用自然数表示，块中各项始终为正。分子与 n 分别转为实数，分母取自然数次幂，极限取实数邻域。",
+    "nonvacuity": "k=3 合法。n=1 时乘积为 24，强幂部分为 8。对每个合法 k，所有正整数 n 都提供正的分母和正整数块。",
+    "preparer": "site-publication-a863727807e81479356d01d9561e509bd4d36c7b",
+    "reviewer": "site-review-TKf90CV86ySI8Xtq_LJaBqZcUQn1sZEjjoye8aA5xA4",
+    "source_sha256": "e27035dc3ae6395c354861557b7b2568f8298a7c19617457977fc58e1c21b9fd",
+    "target_digest": "c6303be620a97d328b042eff87f6e8c7c17d9e80023a5db3690b98ec7846d47b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 32, the displayed limit immediately after equation (17), introduced by “In the opposite direction I can not even prove that”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the limit question. Tony Feng and coauthors state in Remark 4.2 of their 2026 paper that the abc conjecture implies a positive answer. The target asks for the unconditional limit.",
+    "revision": "a863727807e81479356d01d9561e509bd4d36c7b",
+    "sha256": "e27035dc3ae6395c354861557b7b2568f8298a7c19617457977fc58e1c21b9fd"
+  },
+  "source_digest": "e27035dc3ae6395c354861557b7b2568f8298a7c19617457977fc58e1c21b9fd",
+  "sources": {
+    "README.md": {
+      "sha256": "e27035dc3ae6395c354861557b7b2568f8298a7c19617457977fc58e1c21b9fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n  let powerfulPart (m : ℕ) : ℕ :=\n    (m.factorization.support.filter (fun p => 2 ≤ m.factorization p)).prod\n      (fun p => p ^ m.factorization p)\n  let blockProduct (n k : ℕ) : ℕ :=\n    (Finset.range k).prod (fun i => n + i + 1)\n  ∀ k : ℕ, 3 ≤ k →\n    Filter.Tendsto\n      (fun n : ℕ =>\n        (powerfulPart (blockProduct n k) : ℝ) / (n : ℝ) ^ k)\n      Filter.atTop (nhds (0 : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "c6303be620a97d328b042eff87f6e8c7c17d9e80023a5db3690b98ec7846d47b"
+  },
+  "target_id": "proposition"
+}
